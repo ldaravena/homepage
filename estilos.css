@@ -1,0 +1,150 @@
+/* VT323, de Peter Hull (licencia en fuentes/): la misma letra de las cartas de Talanca */
+@font-face {
+  font-family: "VT323";
+  font-display: swap;
+  src: url("fuentes/vt323-latin-400-normal.woff2") format("woff2");
+}
+
+:root {
+  --noche: #080b14;
+  --luz: #eef0f6;
+  --tenue: #a9b1c6;
+  --sol: #f2c58a;
+  --talanca: #6fbf9f;
+  --talanca-claro: #93d6b8;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100svh;
+  display: grid;
+  background: var(--noche);
+  color: var(--luz);
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-weight: 300;
+}
+
+/* Fondo: estrellas que derivan muy lento y el borde de un planeta */
+.cielo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+/* El movimiento mide lo mismo que el mosaico (1200px), así el ciclo no se nota */
+.estrellas {
+  position: absolute;
+  inset: 0 -1200px 0 0;
+  background: url("estrellas.svg") 0 0 / 1200px 1200px;
+  animation: deriva 600s linear infinite;
+}
+
+.planeta {
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  width: max(180vw, 1500px);
+  aspect-ratio: 1;
+  translate: -38% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% -5%, #1c2338, #0b0f1b 32%, #06080f 60%);
+  box-shadow: inset 0 2px 3px -1px var(--sol), 0 -10px 70px -12px rgb(242 197 138 / .28);
+}
+
+main {
+  width: min(100% - 3rem, 62rem);
+  margin: auto;
+  padding: 3rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 6vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+
+h1 span { display: block; }
+
+p {
+  margin-top: 1.5rem;
+  color: var(--tenue);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.55;
+}
+
+a { color: inherit; }
+
+a:focus-visible {
+  outline: 2px solid var(--sol);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+nav { margin-top: 1.5rem; display: flex; gap: 1.75rem; }
+
+nav a {
+  padding: .6rem 0;
+  text-decoration-color: rgb(169 177 198 / .5);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .35em;
+  transition: color .2s, text-decoration-color .2s;
+}
+
+nav a:hover { color: var(--sol); text-decoration-color: currentColor; }
+
+/* La carta que flota lleva al juego */
+.juego {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+  text-decoration: none;
+}
+
+.carta {
+  width: 9.5rem;
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--talanca);
+  border-radius: 14px;
+  background: linear-gradient(170deg, #0f3535, #061a1b);
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / .5);
+  color: var(--talanca);
+  font: 400 6.8rem/1 "VT323", Consolas, monospace;
+  rotate: 7deg;
+  transition: rotate .5s, box-shadow .3s;
+  animation: flotar 9s ease-in-out infinite alternate;
+}
+
+/* Mismo brillo que tienen las cartas en el juego */
+.juego:hover .carta {
+  rotate: 0deg;
+  box-shadow: 0 0 0 1px var(--talanca), 0 0 22px rgb(111 191 159 / .55);
+}
+
+.nombre {
+  color: var(--talanca-claro);
+  font: 400 1.75rem/1 "VT323", Consolas, monospace;
+}
+
+@keyframes deriva { to { transform: translateX(-1200px); } }
+@keyframes flotar { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+
+@media (max-width: 44rem) {
+  .planeta { top: 90%; }
+  main { flex-direction: column; align-items: flex-start; gap: 2.5rem; }
+  .juego { align-self: center; gap: 1.25rem; }
+  .carta { width: 7rem; font-size: 5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
